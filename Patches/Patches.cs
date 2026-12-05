@@ -115,8 +115,11 @@ internal static class AudioSourcePatches
     [HarmonyPrefix]
     private static void PlayOneShot_ClipOnly_Postfix(AudioSource __instance, ref AudioClip __0)
     {
+        if (__instance?.clip is null)
+            return;
+        
         // if the original is already cached this will just silently fail
-        Cache(__instance.clip);
+        Cache(__instance?.clip);
         
         var clip = ResourcePacksManager.GetSoundFromPacks(__instance.clip.name);
         if (clip is not null)
@@ -128,6 +131,9 @@ internal static class AudioSourcePatches
     [HarmonyPrefix]
     private static void PlayOneShot_ClipAndVolume_Postfix(AudioSource __instance, ref AudioClip __0)
     {
+        if (__instance?.clip is null)
+            return;
+            
         // if the original is already cached this will just silently fail
         Cache(__instance.clip);
         
